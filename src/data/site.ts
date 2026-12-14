@@ -130,7 +130,8 @@ export const about = {
    */
   skills: [
     { group: '音乐', items: ['钢琴'] },
-    { group: '益智', items: ['魔方'] },
+    { group: '运动', items: ['跆拳道黑带'] },
+    { group: '益智', items: ['魔方', '数学'] },
   ],
 
   /**
