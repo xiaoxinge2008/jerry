@@ -32,6 +32,19 @@ export const site = {
   /** 头像。把图片放进 src/assets/ 后改成对应路径；留 '' 则显示名字首字母 */
   avatar: '',
 
+  /**
+   * 首屏身份标签。label 是文字，icon 对应 Icon.astro 里的图标名
+   * （code / music / bulb / target / camera / spark / heart / pin …）。
+   * 不想要某个就直接删那一行，留成 [] 整行隐藏。
+   */
+  tags: [
+    { label: '逻辑探索者', icon: 'code' },
+    { label: '民乐传承者', icon: 'music' },
+    { label: '未知挑战者', icon: 'target' },
+    { label: '灵感捕捉者', icon: 'bulb' },
+    { label: '生活记录者', icon: 'camera' },
+  ],
+
   /** 位置 / 时区，纯展示用；不想显示就写 '' */
   location: '',
 } as const;

@@ -4,6 +4,9 @@ import { withBase } from '../utils/base';
 import Icon from './Icon.astro';
 
 const initial = site.name.trim().charAt(0).toUpperCase() || '•';
+// 五个标签轮流用强调色，避免一整排同色显得单调
+const TAG_COLORS = ['var(--accent)', 'var(--coral)', 'var(--mint)', '#e0951f', '#d1477a'];
+const tags = site.tags ?? [];
 const hasEmail = Boolean(contact.email);
 const mailto = hasEmail
   ? `mailto:${contact.email}${contact.subject ? `?subject=${encodeURIComponent(contact.subject)}` : ''}`
@@ -28,6 +31,19 @@ const mailto = hasEmail
 
       <p class="role">{site.role}</p>
       <p class="tagline">{site.tagline}</p>
+
+      {
+        tags.length > 0 && (
+          <ul class="tags" aria-label="身份标签">
+            {tags.map((t, i) => (
+              <li style={`--c:${TAG_COLORS[i % TAG_COLORS.length]}`}>
+                <Icon name={t.icon} size={15} />
+                {t.label}
+              </li>
+            ))}
+          </ul>
+        )
+      }
 
       <div class="row">
         <a class="btn btn-primary" href="#work">
@@ -70,8 +86,6 @@ const mailto = hasEmail
         )
       }
       <div class="ring"></div>
-      <div class="chip chip-1"><Icon name="code" size={15} /> 造物者</div>
-      <div class="chip chip-2"><Icon name="spark" size={15} /> 持续更新中</div>
     </div>
   </div>
 </section>
@@ -226,42 +240,39 @@ const mailto = hasEmail
     border: 2px dashed color-mix(in srgb, var(--accent) 30%, var(--line));
   }
 
-  .chip {
-    position: absolute;
-    z-index: 3;
+  /* ---------- 身份标签 ---------- */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.5rem;
+    list-style: none;
+  }
+
+  .tags li {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 7px 14px;
+    gap: 7px;
+    padding: 6px 14px;
     border-radius: var(--r-pill);
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
     box-shadow: var(--shadow-sm);
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     font-weight: 700;
-    color: var(--ink-soft);
-    white-space: nowrap;
+    color: var(--ink);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
 
-  .chip-1 {
-    top: 8%;
-    left: -4%;
-    animation: float 6s ease-in-out infinite;
+  .tags li svg {
+    color: var(--c);
+    flex: none;
   }
 
-  .chip-2 {
-    bottom: 12%;
-    right: -2%;
-    animation: float 7.5s ease-in-out infinite reverse;
-  }
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-9px);
+  @media (hover: hover) {
+    .tags li:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
     }
   }
 
@@ -307,9 +318,6 @@ const mailto = hasEmail
       order: -1;
       justify-self: start;
       max-width: 210px;
-    }
-    .chip-1 {
-      left: -2%;
     }
   }
 </style>
