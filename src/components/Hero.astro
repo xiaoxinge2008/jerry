@@ -32,19 +32,6 @@ const mailto = hasEmail
       <p class="role">{site.role}</p>
       <p class="tagline">{site.tagline}</p>
 
-      {
-        tags.length > 0 && (
-          <ul class="tags" aria-label="身份标签">
-            {tags.map((t, i) => (
-              <li style={`--c:${TAG_COLORS[i % TAG_COLORS.length]}`}>
-                <Icon name={t.icon} size={15} />
-                {t.label}
-              </li>
-            ))}
-          </ul>
-        )
-      }
-
       <div class="row">
         <a class="btn btn-primary" href="#work">
           看我的作品 <Icon name="arrow-right" size={17} />
@@ -86,6 +73,17 @@ const mailto = hasEmail
         )
       }
       <div class="ring"></div>
+
+      {
+        tags.map((t, i) => (
+          <span
+            class:list={['fchip', `fchip-${i + 1}`]}
+            style={`--c:${TAG_COLORS[i % TAG_COLORS.length]}`}
+          >
+            <Icon name={t.icon} size={14} /> {t.label}
+          </span>
+        ))
+      }
     </div>
   </div>
 </section>
@@ -195,7 +193,7 @@ const mailto = hasEmail
     display: grid;
     place-items: center;
     aspect-ratio: 1;
-    max-width: 340px;
+    max-width: 380px;
     justify-self: end;
     width: 100%;
   }
@@ -240,39 +238,64 @@ const mailto = hasEmail
     border: 2px dashed color-mix(in srgb, var(--accent) 30%, var(--line));
   }
 
-  /* ---------- 身份标签 ---------- */
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 1.5rem;
-    list-style: none;
-  }
-
-  .tags li {
+  /* ---------- 环绕头像的身份标签 ---------- */
+  .fchip {
+    position: absolute;
+    z-index: 3;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 6px 14px;
+    gap: 6px;
+    padding: 6px 13px;
     border-radius: var(--r-pill);
     background: var(--surface);
     border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
     box-shadow: var(--shadow-sm);
-    font-size: 0.85rem;
+    font-size: 0.79rem;
     font-weight: 700;
     color: var(--ink);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    white-space: nowrap;
+    animation: floaty 6.5s ease-in-out infinite;
   }
 
-  .tags li svg {
+  .fchip svg {
     color: var(--c);
     flex: none;
   }
 
-  @media (hover: hover) {
-    .tags li:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+  /* 五个位置错开在圆环四周，左右交替，避免互相叠在一起 */
+  .fchip-1 {
+    top: 1%;
+    left: 2%;
+    animation-delay: 0s;
+  }
+  .fchip-2 {
+    top: 19%;
+    right: 0%;
+    animation-delay: -1.3s;
+  }
+  .fchip-3 {
+    top: 45%;
+    left: -4%;
+    animation-delay: -2.6s;
+  }
+  .fchip-4 {
+    top: 61%;
+    right: -2%;
+    animation-delay: -3.9s;
+  }
+  .fchip-5 {
+    bottom: 0%;
+    left: 20%;
+    animation-delay: -5.2s;
+  }
+
+  @keyframes floaty {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
     }
   }
 
@@ -316,8 +339,23 @@ const mailto = hasEmail
     }
     .portrait {
       order: -1;
-      justify-self: start;
-      max-width: 210px;
+      justify-self: center;
+      max-width: 320px;
+    }
+    .fchip {
+      font-size: 0.72rem;
+      padding: 5px 11px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .portrait {
+      max-width: 280px;
+    }
+    .fchip {
+      font-size: 0.66rem;
+      padding: 4px 9px;
+      gap: 5px;
     }
   }
 </style>
