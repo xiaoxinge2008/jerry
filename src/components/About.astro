@@ -7,6 +7,7 @@ import Icon from './Icon.astro';
 import photo from '../assets/jerry.jpg';
 
 const facts = about.facts ?? [];
+const hobbies = about.hobbies ?? [];
 const caption = [site.name, site.location].filter(Boolean).join(' · ');
 ---
 
@@ -55,9 +56,8 @@ const caption = [site.name, site.location].filter(Boolean).join(' · ');
 
       <div class="panel reveal">
         <h3 class="panel-title">
-          <Icon name="spark" size={17} /> 技能 & 工具
-        </h3>
-        <ul class="groups">
+          <Icon name="spark" size={17} /> 我的技能
+        </h3>        <ul class="groups">
           {
             about.skills.map((s) => (
               <li>
@@ -72,6 +72,24 @@ const caption = [site.name, site.location].filter(Boolean).join(' · ');
           }
         </ul>
       </div>
+
+      {
+        hobbies.length > 0 && (
+          <div class="panel panel--fun reveal">
+            <h3 class="panel-title">
+              <Icon name="star" size={17} /> 个人爱好
+            </h3>
+            <ul class="fun">
+              {hobbies.map((h) => (
+                <li>
+                  <span class="fun-dot" aria-hidden="true"></span>
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
     </div>
   </div>
 </section>
@@ -273,6 +291,59 @@ const caption = [site.name, site.location].filter(Boolean).join(' · ');
 
   .chips .tag {
     background: var(--surface);
+  }
+
+  /* ---------- 个人爱好 ---------- */
+  .panel--fun {
+    background: linear-gradient(160deg, #fff5e6 0%, #ffeae0 100%);
+    border-color: color-mix(in srgb, var(--coral) 20%, transparent);
+  }
+
+  .fun {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .fun li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--coral) 16%, transparent);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  @media (hover: hover) {
+    .fun li:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  .fun-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--coral);
+    flex: none;
+  }
+
+  /* 小圆点轮换颜色，避开一整排同色的单调 */
+  .fun li:nth-child(2n) .fun-dot {
+    background: var(--mint);
+  }
+  .fun li:nth-child(3n) .fun-dot {
+    background: var(--accent);
+  }
+  .fun li:nth-child(5n) .fun-dot {
+    background: var(--sun);
   }
 
   @media (max-width: 860px) {
