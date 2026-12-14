@@ -40,9 +40,70 @@ export const site = {
  * ---------------------------------------------------------- */
 export const nav = [
   { label: '关于我', href: '#about' },
+  { label: 'My Family', href: '#family' },
   { label: '作品集', href: '#work' },
   { label: '联系方式', href: '#contact' },
 ] as const;
+
+/* ------------------------------------------------------------
+ * My Family
+ * 内容来自英文作业 PPT，正文保持原样不改写，
+ * 只把原文里的全角逗号、多余空格整理了一下。
+ * image 字段对应 Family.astro 里的图片映射表。
+ * ---------------------------------------------------------- */
+export const family = {
+  eyebrow: 'My Family',
+  title: '我的家人',
+  intro: '这是我做的英文小报 My Family，原文照录。',
+
+  cover: { image: 'cover', alt: '和爸爸、哥哥一起的合影' },
+
+  members: [
+    {
+      en: 'Dad',
+      zh: '爸爸',
+      image: 'dad',
+      alt: '和爸爸一起参加奥林匹克亲子跑',
+      text: 'This is my dad, my dad\u2019s work is company manager. He is forty-five years old. He is tall and thin. He likes run, we run together every time. We are very happy!',
+      facts: [
+        { label: '年龄', value: '45' },
+        { label: '工作', value: 'Company manager' },
+        { label: '喜欢', value: 'Running' },
+      ],
+    },
+    {
+      en: 'Mom',
+      zh: '妈妈',
+      image: 'mom',
+      alt: '妈妈在看展',
+      text: 'This is my mom, she is thirty-nine years old. My mother\u2019s job is the financial director of the company, she is tall and kind. I love her very much!',
+      facts: [
+        { label: '年龄', value: '39' },
+        { label: '工作', value: 'Financial director' },
+        { label: '特点', value: 'Tall and kind' },
+      ],
+    },
+    {
+      en: 'Brother',
+      zh: '哥哥',
+      image: 'brother',
+      alt: '哥哥在打网球',
+      text: 'My brother and I are students. My brother helps me with my study. My brother is thirteen years old, his favorite sport is tennis. He also studies very good. He is role model for my studies.',
+      facts: [
+        { label: '年龄', value: '13' },
+        { label: '运动', value: 'Tennis' },
+        { label: '对我', value: '帮我学习' },
+      ],
+    },
+  ],
+
+  closing: {
+    images: ['us', 'all'],
+    alts: ['和哥哥的合影', '新年全家福'],
+    en: 'I love my family, thank you!',
+    zh: '我爱我家',
+  },
+};
 
 /* ------------------------------------------------------------
  * 关于我

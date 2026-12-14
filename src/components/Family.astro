@@ -1,0 +1,344 @@
+---
+import { Image } from 'astro:assets';
+import { family } from '../data/site';
+import Icon from './Icon.astro';
+
+// 图片在这里集中映射，数据文件里只写字符串 key，
+// 这样改文案不用碰图片、换照片不用读 site.ts。
+import cover from '../assets/family/family-cover.jpg';
+import dad from '../assets/family/family-dad.jpg';
+import mom from '../assets/family/family-mom.jpg';
+import brother from '../assets/family/family-brother.jpg';
+import us from '../assets/family/family-us.jpg';
+import all from '../assets/family/family-all.jpg';
+
+const IMAGES: Record<string, any> = { cover, dad, mom, brother, us, all };
+
+// 每个成员换一个强调色，三张卡并排时不会显得一模一样
+const ACCENTS = ['var(--coral)', 'var(--mint)', 'var(--accent)'];
+---
+
+<section class="section family" id="family">
+  <div class="wrap">
+    <header class="head reveal">
+      <div>
+        <span class="eyebrow">{family.eyebrow}</span>
+        <h2 class="section-title">{family.title}</h2>
+        <p class="section-lead">{family.intro}</p>
+      </div>
+      <span class="flag" aria-hidden="true">EN</span>
+    </header>
+
+    <!-- 封面：全家合影 -->
+    <figure class="banner reveal">
+      <Image
+        src={IMAGES[family.cover.image]}
+        widths={[640, 960, 1200]}
+        sizes="(max-width: 700px) 92vw, 1030px"
+        alt={family.cover.alt}
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+
+    <!-- 三个家庭成员 -->
+    <ul class="members">
+      {
+        family.members.map((m, i) => (
+          <li class="member reveal" style={`--c:${ACCENTS[i % ACCENTS.length]}`}>
+            <article>
+              <div class="pic">
+                <Image
+                  src={IMAGES[m.image]}
+                  widths={[320, 560, 760]}
+                  sizes="(max-width: 860px) 90vw, 320px"
+                  alt={m.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="badge">
+                  <b>{m.en}</b>
+                  <i>{m.zh}</i>
+                </span>
+              </div>
+
+              <p class="text">{m.text}</p>
+
+              <ul class="facts">
+                {m.facts.map((f) => (
+                  <li>
+                    <span>{f.label}</span>
+                    <strong>{f.value}</strong>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- 结尾：I love my family -->
+    <div class="closing reveal">
+      <div class="gallery">
+        {
+          family.closing.images.map((key, i) => (
+            <figure>
+              <Image
+                src={IMAGES[key]}
+                widths={[360, 620, 820]}
+                sizes="(max-width: 700px) 90vw, 46vw"
+                alt={family.closing.alts[i] ?? ''}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ))
+        }
+      </div>
+      <p class="love">
+        <Icon name="heart" size={22} />
+        <span>{family.closing.en}</span>
+        <em>{family.closing.zh}</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .family {
+    background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 40%, var(--paper) 100%);
+  }
+
+  .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+
+  .flag {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--coral) 40%, var(--line));
+  }
+
+  /* ---------- 封面横幅 ---------- */
+  .banner {
+    margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+    border-radius: clamp(20px, 3vw, 32px);
+    overflow: hidden;
+    border: 6px solid var(--surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .banner img {
+    display: block;
+    width: 100%;
+    /* 必须显式写 height:auto：astro:assets 会输出 width/height 属性，
+       它以 presentation attribute 的身份参与布局，不覆盖的话 aspect-ratio 不生效 */
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+
+  /* ---------- 成员卡片 ---------- */
+  .members {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  article {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 18px 20px;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  }
+
+  @media (hover: hover) {
+    article:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  .pic {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+
+  .pic img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+
+  .badge {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 5px 13px;
+    border-radius: var(--r-pill);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .badge b {
+    font-size: 0.95rem;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .badge i {
+    font-style: normal;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--c);
+    filter: brightness(0.72);
+  }
+
+  /* 每个成员一个强调色，用在顶条和小标题上 */
+  .member article {
+    border-top: 4px solid var(--c);
+  }
+
+  .text {
+    margin-top: 14px;
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    flex: 1;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .facts li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--r-pill);
+    background: color-mix(in srgb, var(--c) 10%, var(--paper));
+    font-size: 0.78rem;
+  }
+
+  .facts span {
+    color: var(--ink-faint);
+    font-weight: 700;
+  }
+
+  .facts strong {
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  /* ---------- 结尾 ---------- */
+  .closing {
+    margin-top: clamp(1.25rem, 3vw, 2rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .gallery figure {
+    margin: 0;
+    border-radius: var(--r);
+    overflow: hidden;
+    border: 4px solid var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  .love {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    padding: 26px 20px;
+    border-radius: var(--r-lg);
+    background: linear-gradient(150deg, var(--accent) 0%, #a06bff 55%, var(--coral) 100%);
+    color: #fff;
+    box-shadow: var(--shadow-accent);
+  }
+
+  .love span {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+
+  .love em {
+    font-style: normal;
+    font-size: 0.9rem;
+    font-weight: 700;
+    opacity: 0.85;
+    letter-spacing: 0.2em;
+  }
+
+  @media (max-width: 900px) {
+    .members {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .closing {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .love {
+      padding: 30px 20px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .members {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .banner img {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>
