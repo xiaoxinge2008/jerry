@@ -1,39 +1,57 @@
 ---
-import { about } from '../data/site';
+import { Image } from 'astro:assets';
+import { about, site } from '../data/site';
 import Icon from './Icon.astro';
+// 从 src/assets 导入：Astro 会返回 ImageMetadata（不是字符串！），
+// 必须交给 <Image> 组件处理，它会自己加 hash、带 base 前缀、生成 srcset。
+import photo from '../assets/jerry.jpg';
 
 const facts = about.facts ?? [];
+const caption = [site.name, site.location].filter(Boolean).join(' · ');
 ---
 
 <section class="section" id="about">
   <div class="wrap grid">
-    <div class="left reveal">
-      <span class="eyebrow">{about.eyebrow}</span>
-      <h2 class="section-title">
-        把事情<span class="u-coral">做出来</span>，<br class="hide-sm" />
-        再把事情<span class="u-mint">做扎实</span>
-      </h2>
+    <figure class="shot reveal">
+      <span class="backdrop" aria-hidden="true"></span>
+      <Image
+        src={photo}
+        widths={[320, 580, 760]}
+        sizes="(max-width: 860px) 230px, 290px"
+        alt={`${site.name} 的照片`}
+        loading="lazy"
+        decoding="async"
+      />
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
 
-      <div class="prose">
-        {about.paragraphs.map((p) => <p>{p}</p>)}
+    <div class="copy">
+      <div class="intro reveal">
+        <span class="eyebrow">{about.eyebrow}</span>
+        <h2 class="section-title">
+          把事情<span class="u-coral">做出来</span>，<br class="hide-sm" />
+          再把事情<span class="u-mint">做扎实</span>
+        </h2>
+
+        <div class="prose">
+          {about.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+
+        {
+          facts.length > 0 && (
+            <ul class="facts">
+              {facts.map((f) => (
+                <li>
+                  <strong>{f.value}</strong>
+                  <span>{f.label}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
       </div>
 
-      {
-        facts.length > 0 && (
-          <ul class="facts">
-            {facts.map((f) => (
-              <li>
-                <strong>{f.value}</strong>
-                <span>{f.label}</span>
-              </li>
-            ))}
-          </ul>
-        )
-      }
-    </div>
-
-    <div class="right reveal">
-      <div class="panel">
+      <div class="panel reveal">
         <h3 class="panel-title">
           <Icon name="spark" size={17} /> 技能 & 工具
         </h3>
@@ -59,9 +77,74 @@ const facts = about.facts ?? [];
 <style>
   .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-    gap: clamp(1.5rem, 4vw, 3.5rem);
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.25rem);
     align-items: start;
+  }
+
+  /* ---------- 照片 ---------- */
+  .shot {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    max-width: 290px;
+  }
+
+  .shot img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: var(--r-lg);
+    border: 6px solid var(--surface);
+    background: var(--paper-2);
+    box-shadow: var(--shadow-md);
+    transform: rotate(-1.6deg);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  }
+
+  @media (hover: hover) {
+    .shot:hover img {
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow: 0 28px 56px -22px rgba(23, 21, 31, 0.34);
+    }
+  }
+
+  /* 照片后面旋转的色块，做出贴纸 / 拍立得背板的感觉 */
+  .backdrop {
+    position: absolute;
+    inset: 16px -14px -16px 14px;
+    z-index: 0;
+    border-radius: var(--r-lg);
+    background: linear-gradient(150deg, var(--sun) 0%, var(--coral) 100%);
+    opacity: 0.5;
+    transform: rotate(3deg);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    .shot:hover .backdrop {
+      transform: rotate(1deg);
+    }
+  }
+
+  figcaption {
+    position: relative;
+    z-index: 2;
+    margin-top: 14px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-faint);
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- 正文 ---------- */
+  .copy {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
   }
 
   .prose {
@@ -77,8 +160,7 @@ const facts = about.facts ?? [];
     color: var(--ink-soft);
   }
 
-  /* 荧光笔效果：用背景渐变实现，不依赖伪元素与 z-index，
-     因此不会被父级层叠上下文吞掉，也不会影响文字对比度 */
+  /* 荧光笔效果：用背景渐变实现，不依赖伪元素与 z-index */
   .u-coral,
   .u-mint {
     color: var(--ink);
@@ -133,8 +215,9 @@ const facts = about.facts ?? [];
     font-weight: 600;
   }
 
+  /* ---------- 技能面板 ---------- */
   .panel {
-    padding: 26px;
+    padding: 24px 26px;
     border-radius: var(--r-lg);
     background: linear-gradient(160deg, var(--accent-soft) 0%, var(--mint-soft) 100%);
     border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent);
@@ -150,6 +233,7 @@ const facts = about.facts ?? [];
 
   .groups {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 18px;
   }
 
@@ -174,7 +258,10 @@ const facts = about.facts ?? [];
 
   @media (max-width: 860px) {
     .grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .shot {
+      max-width: 230px;
     }
     .hide-sm {
       display: none;
