@@ -10,7 +10,7 @@ import { defineConfig } from 'astro/config';
 // 以后换成独立域名（根路径部署）时，把 base 改成 '/' 或者整行删掉，
 // 同时把 site 改成 https://你的域名/，并且同步修改 public/robots.txt。
 export default defineConfig({
-  site: 'https://160708.github.io/jerry/',
+  site: 'https://xiaoxinge2008.github.io/jerry/',
   base: '/jerry',
   output: 'static',
   build: {

@@ -128,7 +128,7 @@ export const contact = {
 
   /** 社交链接：label 会直接显示在页面上，不用改代码就能加新平台 */
   links: [
-    { label: 'GitHub', href: 'https://github.com/160708' },
+    { label: 'GitHub', href: 'https://github.com/xiaoxinge2008' },
     // { label: 'LinkedIn', href: '' },
     // { label: '掘金', href: '' },
     // { label: 'X', href: '' },

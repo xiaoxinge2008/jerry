@@ -3,7 +3,7 @@
 一个用 [Astro](https://astro.build) 搭的静态单页站点：**首屏自我介绍 → 关于我 → 作品集 → 联系方式**。
 明亮活泼的配色，全站自建 CSS，没有 Tailwind、没有第三方 UI 组件库、没有外部图片/字体请求。
 
-线上地址：<https://160708.github.io/jerry/>
+线上地址：<https://xiaoxinge2008.github.io/jerry/>
 
 ---
 
@@ -63,7 +63,7 @@ jerry/
 2. **Build and deployment** → Source 选 **GitHub Actions**（不要选 Deploy from a branch）
 3. 推送 `git push origin main`
 4. **Actions** 标签页看 `Deploy to GitHub Pages` 跑完，绿色就是成功了
-5. 访问 `https://160708.github.io/jerry/`
+5. 访问 `https://xiaoxinge2008.github.io/jerry/`
 
 > Workflow 文件已经写好放在仓库里，不需要再做别的配置。
 > 部署凭证用的是仓库自带的 Pages 权限（`GITHUB_TOKEN`），**不需要**你填任何 secret。
