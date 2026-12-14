@@ -14,14 +14,16 @@ const caption = [site.name, site.location].filter(Boolean).join(' · ');
   <div class="wrap grid">
     <figure class="shot reveal">
       <span class="backdrop" aria-hidden="true"></span>
-      <Image
-        src={photo}
-        widths={[320, 580, 760]}
-        sizes="(max-width: 860px) 230px, 290px"
-        alt={`${site.name} 的照片`}
-        loading="lazy"
-        decoding="async"
-      />
+      <div class="frame">
+        <Image
+          src={photo}
+          widths={[320, 580, 760]}
+          sizes="(max-width: 860px) 200px, 240px"
+          alt={`${site.name} 的照片`}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
 
@@ -77,7 +79,7 @@ const caption = [site.name, site.location].filter(Boolean).join(' · ');
 <style>
   .grid {
     display: grid;
-    grid-template-columns: 290px minmax(0, 1fr);
+    grid-template-columns: 240px minmax(0, 1fr);
     gap: clamp(1.5rem, 4vw, 3.25rem);
     align-items: start;
   }
@@ -87,40 +89,51 @@ const caption = [site.name, site.location].filter(Boolean).join(' · ');
     position: relative;
     margin: 0;
     width: 100%;
-    max-width: 290px;
+    max-width: 240px;
+    /* 和右侧正文第一行对齐：标题有负字距，往上提一点才看起来齐平 */
+    padding-top: 4px;
   }
 
-  .shot img {
+  /* 比例交给外层 .frame 控制：<Image> 会输出 width/height 属性，
+     直接给 img 写 aspect-ratio 会被顶掉，照片就会变得又长又扁。 */
+  .frame {
     position: relative;
     z-index: 1;
-    display: block;
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    border-radius: var(--r-lg);
-    border: 6px solid var(--surface);
+    aspect-ratio: 4 / 5;
+    border-radius: 22px;
+    border: 5px solid var(--surface);
     background: var(--paper-2);
-    box-shadow: var(--shadow-md);
-    transform: rotate(-1.6deg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transform: rotate(-1.4deg);
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
   }
 
+  .frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 竖构图裁成 4:5，取上半部分，保住脸 */
+    object-position: 50% 28%;
+  }
+
   @media (hover: hover) {
-    .shot:hover img {
-      transform: rotate(0deg) translateY(-4px);
-      box-shadow: 0 28px 56px -22px rgba(23, 21, 31, 0.34);
+    .shot:hover .frame {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: var(--shadow-md);
     }
   }
 
   /* 照片后面旋转的色块，做出贴纸 / 拍立得背板的感觉 */
   .backdrop {
     position: absolute;
-    inset: 16px -14px -16px 14px;
+    inset: 12px -11px -12px 11px;
     z-index: 0;
-    border-radius: var(--r-lg);
+    border-radius: 22px;
     background: linear-gradient(150deg, var(--sun) 0%, var(--coral) 100%);
-    opacity: 0.5;
-    transform: rotate(3deg);
+    opacity: 0.45;
+    transform: rotate(2.6deg);
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -131,14 +144,20 @@ const caption = [site.name, site.location].filter(Boolean).join(' · ');
   }
 
   figcaption {
-    position: relative;
-    z-index: 2;
-    margin-top: 14px;
-    text-align: center;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--ink-faint);
-    letter-spacing: 0.02em;
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 13px;
+    transform: translateX(-50%) rotate(-1.4deg);
+    padding: 4px 15px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.93);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    white-space: nowrap;
   }
 
   /* ---------- 正文 ---------- */
@@ -261,7 +280,7 @@ const caption = [site.name, site.location].filter(Boolean).join(' · ');
       grid-template-columns: minmax(0, 1fr);
     }
     .shot {
-      max-width: 230px;
+      max-width: 200px;
     }
     .hide-sm {
       display: none;
