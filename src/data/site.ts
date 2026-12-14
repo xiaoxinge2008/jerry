@@ -40,7 +40,6 @@ export const site = {
  * ---------------------------------------------------------- */
 export const nav = [
   { label: '关于我', href: '#about' },
-  { label: 'My Family', href: '#family' },
   { label: '作品集', href: '#work' },
   { label: '联系方式', href: '#contact' },
 ] as const;
