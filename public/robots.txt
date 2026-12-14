@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# 站点只有两个页面，暂时不需要 sitemap。
+# 以后加了博客/多个页面，安装 @astrojs/sitemap 后再放开下面这行：
+# Sitemap: https://160708.github.io/jerry/sitemap-index.xml

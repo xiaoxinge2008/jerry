@@ -1,0 +1,183 @@
+---
+import { about } from '../data/site';
+import Icon from './Icon.astro';
+
+const facts = about.facts ?? [];
+---
+
+<section class="section" id="about">
+  <div class="wrap grid">
+    <div class="left reveal">
+      <span class="eyebrow">{about.eyebrow}</span>
+      <h2 class="section-title">
+        把事情<span class="u-coral">做出来</span>，<br class="hide-sm" />
+        再把事情<span class="u-mint">做扎实</span>
+      </h2>
+
+      <div class="prose">
+        {about.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+
+      {
+        facts.length > 0 && (
+          <ul class="facts">
+            {facts.map((f) => (
+              <li>
+                <strong>{f.value}</strong>
+                <span>{f.label}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <div class="right reveal">
+      <div class="panel">
+        <h3 class="panel-title">
+          <Icon name="spark" size={17} /> 技能 & 工具
+        </h3>
+        <ul class="groups">
+          {
+            about.skills.map((s) => (
+              <li>
+                <p class="group-name">{s.group}</p>
+                <ul class="chips">
+                  {s.items.map((i) => (
+                    <li class="tag">{i}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .prose {
+    margin-top: 1.5rem;
+    max-width: 60ch;
+  }
+
+  .prose p + p {
+    margin-top: 1rem;
+  }
+
+  .prose p {
+    color: var(--ink-soft);
+  }
+
+  /* 荧光笔效果：用背景渐变实现，不依赖伪元素与 z-index，
+     因此不会被父级层叠上下文吞掉，也不会影响文字对比度 */
+  .u-coral,
+  .u-mint {
+    color: var(--ink);
+    padding-inline: 0.06em;
+    background-repeat: no-repeat;
+    background-size: 100% 0.34em;
+    background-position: 0 88%;
+    border-radius: 3px;
+  }
+
+  .u-coral {
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--sun) 70%, transparent),
+      color-mix(in srgb, var(--sun) 70%, transparent)
+    );
+  }
+
+  .u-mint {
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--mint) 30%, transparent),
+      color-mix(in srgb, var(--mint) 30%, transparent)
+    );
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-top: 2.25rem;
+  }
+
+  .facts li {
+    padding: 16px 18px;
+    border-radius: var(--r);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .facts strong {
+    display: block;
+    font-size: 1.55rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--accent-deep);
+    line-height: 1.25;
+  }
+
+  .facts span {
+    font-size: 0.83rem;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+
+  .panel {
+    padding: 26px;
+    border-radius: var(--r-lg);
+    background: linear-gradient(160deg, var(--accent-soft) 0%, var(--mint-soft) 100%);
+    border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .groups {
+    display: grid;
+    gap: 18px;
+  }
+
+  .group-name {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .chips .tag {
+    background: var(--surface);
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .hide-sm {
+      display: none;
+    }
+  }
+</style>

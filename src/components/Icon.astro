@@ -1,0 +1,49 @@
+---
+/**
+ * Icon —— 全部图标都是本文件内手写的几何 path，
+ * 不引用任何第三方图标库或位图素材，因此不存在版权与外链加载问题。
+ * aria-hidden 保证屏幕阅读器只读文字、不念装饰图标。
+ *
+ * 用法：<Icon name="mail" size={18} />
+ */
+const PATHS: Record<string, string> = {
+  'arrow-up-right': 'M7 17 17 7M9 7h8v8',
+  'arrow-right': 'M4 12h15m-6-6 6 6-6 6',
+  'arrow-up': 'M12 19V5m-6 6 6-6 6 6',
+  mail: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm0 .5 8.2 6a1 1 0 0 0 1.6 0L21 7.5',
+  pin: 'M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+  calendar: 'M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Zm0 3h16M9 4v3m6-3v3',
+  file: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5',
+  spark: 'M12 3.5 13.7 9l5.5 1.7-5.5 1.8L12 18.5l-1.7-5.5L4.8 11.2 10.3 9.5 12 3.5Z',
+  code: 'm9 8-5 4 5 4m6-8 5 4-5 4',
+  external: 'M14 4h6v6m0-6-9 9M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7L11.5 6.8m2.5 3.2a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7l1.6-1.5',
+};
+
+interface Props {
+  name: string;
+  size?: number;
+}
+
+const { name, size = 20 } = Astro.props as Props;
+const d = PATHS[name];
+---
+
+{
+  d ? (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={d} />
+    </svg>
+  ) : null
+}

@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+import { site, contact } from '../data/site';
+import { withBase } from '../utils/base';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${site.name} · ${site.role}`,
+  description = site.description,
+} = Astro.props as Props;
+
+// public/ 里的资源不会被 Astro 重写路径，必须手动拼 base 前缀
+
+/**
+ * canonical / og:url 要带上子路径。
+ * 注意 new URL('/x', 'https://h/jerry/') 会把 /jerry 抹掉，
+ * 所以这里先把开头的斜杠去掉，让它按相对路径解析。
+ */
+const siteRoot = new URL(Astro.site ?? '/');
+// Astro 7 没有 Astro.base，用 Vite 注入的 BASE_URL 来剥掉前缀
+const basePrefix = (import.meta.env.BASE_URL ?? '/').replace(/\/+$/, ''); // '/jerry'
+let rel = Astro.url.pathname;
+if (basePrefix && basePrefix !== '/' && rel.startsWith(basePrefix)) {
+  rel = rel.slice(basePrefix.length);
+}
+rel = rel.replace(/^\/+/, '').replace(/index\.html$/, '');
+const canonical = new URL(rel, siteRoot);
+
+const sameAs = contact.links.map((l) => l.href);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  description: site.description,
+  url: siteRoot.toString(),
+  email: contact.email || undefined,
+  sameAs: sameAs.length ? sameAs : undefined,
+};
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 必须在样式之前同步打上标记：无 JS 时不会隐藏内容 -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#fffdfa" />
+    <meta name="author" content={site.name} />
+
+    <!-- 社交分享卡片 -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <slot name="header" />
+    <main id="main">
+      <slot />
+    </main>
+    <slot name="footer" />
+
+    <script>
+      // 进入视口时淡入；尊重系统的「减少动态效果」设置
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = document.querySelectorAll<HTMLElement>('.reveal');
+
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        items.forEach((el) => io.observe(el));
+        // 兜底：极端情况下 2.5s 后强制显示，避免内容永远不可见
+        setTimeout(() => items.forEach((el) => el.classList.add('is-in')), 2500);
+      }
+    </script>
+  </body>
+</html>

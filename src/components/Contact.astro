@@ -1,0 +1,195 @@
+---
+import { contact } from '../data/site';
+import { withBase } from '../utils/base';
+import Icon from './Icon.astro';
+
+const links = contact.links.filter((l) => l.href.trim() !== '');
+const mailto = contact.email
+  ? `mailto:${contact.email}${contact.subject ? `?subject=${encodeURIComponent(contact.subject)}` : ''}`
+  : '';
+---
+
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="card reveal">
+      <div class="blob" aria-hidden="true"></div>
+
+      <div class="body">
+        <span class="eyebrow light">联系方式</span>
+        <h2>
+          有个想法？<br />
+          <span class="thin">一起做出来。</span>
+        </h2>
+
+        {contact.note && <p class="note">{contact.note}</p>}
+
+        <div class="row">
+          {
+            mailto ? (
+              <a class="btn big" href={mailto}>
+                <Icon name="mail" size={18} /> {contact.email}
+              </a>
+            ) : (
+              <span class="hint">
+                还没填邮箱 —— 去{' '}
+                <code>src/data/site.ts</code> 的 <code>contact.email</code> 补上，按钮就会出现。
+              </span>
+            )
+          }
+          {
+            contact.resume && (
+              <a class="btn big alt" href={withBase(contact.resume)} download>
+                <Icon name="file" size={18} /> 下载简历
+              </a>
+            )
+          }
+        </div>
+
+        {
+          links.length > 0 && (
+            <ul class="links">
+              {links.map((l) => (
+                <li>
+                  <a href={l.href} target="_blank" rel="noopener noreferrer me">
+                    {l.label} <Icon name="arrow-up-right" size={15} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .card {
+    position: relative;
+    overflow: hidden;
+    border-radius: clamp(24px, 4vw, 40px);
+    background: linear-gradient(135deg, #201c33 0%, #35265f 55%, #5b2f57 100%);
+    color: #fff;
+    padding: clamp(2rem, 5vw, 4rem);
+    box-shadow: 0 30px 70px -35px rgba(32, 28, 51, 0.85);
+  }
+
+  .blob {
+    position: absolute;
+    inset: auto -80px -120px auto;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--sun), var(--coral) 60%, transparent 72%);
+    opacity: 0.22;
+    filter: blur(26px);
+  }
+
+  .body {
+    position: relative;
+    z-index: 1;
+    max-width: 40rem;
+  }
+
+  .eyebrow.light {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  h2 {
+    margin-top: 0.75rem;
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+
+  .thin {
+    font-weight: 400;
+    color: color-mix(in srgb, var(--sun) 70%, #fff);
+  }
+
+  .note {
+    margin-top: 1rem;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 46ch;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 2rem;
+  }
+
+  .big {
+    background: #fff;
+    color: var(--ink);
+    padding: 14px 24px;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: var(--r-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    word-break: break-all;
+  }
+
+  .big:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.6);
+  }
+
+  .big.alt {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .hint {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 34ch;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: rgba(255, 255, 255, 0.14);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    margin-top: 2.25rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255, 255, 255, 0.86);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: color 0.15s ease, gap 0.15s ease;
+  }
+
+  .links a:hover {
+    color: #fff;
+    gap: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .links {
+      gap: 14px 22px;
+    }
+  }
+</style>
